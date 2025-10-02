@@ -5,8 +5,11 @@ import Dashboard from './pages/Dashboard';
 import Users from './pages/Users';
 import UserDetail from './components/UserDetail';
 import DeviceDetail from './components/DeviceDetail';
+import RobotDetail from './components/RobotDetail';
+import FarmDetail from './components/FarmDetail';
 import Consultations from './pages/Consultations';
-import Analytics from './pages/Analytics';
+import RobotManagement from './pages/RobotManagement';
+import FarmManagement from './pages/FarmManagement';
 import Settings from './pages/Settings';
 import Profile from './pages/Profile';
 
@@ -19,8 +22,11 @@ const App: React.FC = () => {
                     <Route path="users" element={<Users />} />
                     <Route path="users/:id" element={<UserDetail />} />
                     <Route path="devices/:deviceId" element={<DeviceDetail />} />
+                    <Route path="robots/:robotId" element={<RobotDetail />} />
+                    <Route path="farms/:farmId" element={<FarmDetail />} />
                     <Route path="consultations" element={<Consultations />} />
-                    <Route path="analytics" element={<Analytics />} />
+                    <Route path="robots" element={<RobotManagement />} />
+                    <Route path="farms" element={<FarmManagement />} />
                     <Route path="settings" element={<Settings />} />
                     <Route path="profile" element={<Profile />} />
                     <Route path="*" element={<Navigate to="/" replace />} />

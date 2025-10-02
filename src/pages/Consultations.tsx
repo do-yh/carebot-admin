@@ -41,6 +41,7 @@ const Consultations: React.FC = () => {
 
     useEffect(() => {
         loadConsultations();
+        // eslint-disable-next-line react-hooks/exhaustive-deps
     }, []);
 
     const loadConsultations = async () => {
@@ -121,22 +122,6 @@ const Consultations: React.FC = () => {
             dataIndex: 'status',
             key: 'status',
             render: (status: string, record: Consultation) => {
-                let color = 'default';
-                let text = status;
-                switch (status) {
-                    case 'pending':
-                        color = 'orange';
-                        text = '대기 중';
-                        break;
-                    case 'completed':
-                        color = 'green';
-                        text = '완료';
-                        break;
-                    case 'in-progress':
-                        color = 'blue';
-                        text = '진행 중';
-                        break;
-                }
                 return (
                     <Select
                         value={status as 'pending' | 'in-progress' | 'completed'}

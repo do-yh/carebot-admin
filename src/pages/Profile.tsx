@@ -12,7 +12,6 @@ import {
     Input,
     message,
     Modal,
-    Upload,
     Divider
 } from 'antd';
 import {
