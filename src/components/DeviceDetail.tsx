@@ -25,13 +25,18 @@ import {
     SoundOutlined,
     PlayCircleOutlined,
     EnvironmentOutlined,
-    ClockCircleOutlined,
-    AppstoreOutlined,
     DeleteOutlined
 } from '@ant-design/icons';
 import { Device } from '../api/types';
 
 const { Title, Text } = Typography;
+
+interface MapItem {
+    id: string;
+    name: string;
+    address: string;
+    imageUrl: string;
+}
 
 const DeviceDetail: React.FC = () => {
     const { deviceId } = useParams<{ deviceId: string }>();
@@ -39,8 +44,8 @@ const DeviceDetail: React.FC = () => {
     const [device, setDevice] = useState<Device | null>(null);
     const [loading, setLoading] = useState(true);
     const [mapModalVisible, setMapModalVisible] = useState(false);
-    const [selectedMap, setSelectedMap] = useState<{ id: string; name: string; address: string; imageUrl: string } | null>(null);
-    const [maps, setMaps] = useState([
+    const [selectedMap, setSelectedMap] = useState<MapItem | null>(null);
+    const [maps, setMaps] = useState<MapItem[]>([
         { id: '1', name: '지도 1', address: '서울시 강남구 테헤란로 123', imageUrl: '/maps/map1.png' },
         { id: '2', name: '지도 2', address: '서울시 서초구 강남대로 456', imageUrl: '/maps/map2.png' },
         { id: '3', name: '지도 3', address: '서울시 송파구 올림픽로 789', imageUrl: '/maps/map3.png' },
@@ -50,31 +55,6 @@ const DeviceDetail: React.FC = () => {
         { id: '7', name: '지도 7', address: '서울시 영등포구 여의대로 404', imageUrl: '/maps/map7.png' },
         { id: '8', name: '지도 8', address: '서울시 성동구 왕십리로 505', imageUrl: '/maps/map8.png' },
     ]);
-
-    const handleMapClick = (map: typeof maps[0]) => {
-        setSelectedMap(map);
-        setMapModalVisible(true);
-    };
-
-    const handleDeleteMap = (mapId: string, e: React.MouseEvent) => {
-        e.stopPropagation();
-        Modal.confirm({
-            title: '지도 삭제',
-            content: '정말로 이 지도를 삭제하시겠습니까?',
-            okText: '삭제',
-            okType: 'danger',
-            cancelText: '취소',
-            onOk: () => {
-                setMaps(maps.filter(map => map.id !== mapId));
-            }
-        });
-    };
-
-    useEffect(() => {
-        if (deviceId) {
-            loadDeviceData();
-        }
-    }, [deviceId]);
 
     const sampleDevices: Device[] = [
         {
@@ -138,6 +118,25 @@ const DeviceDetail: React.FC = () => {
         }
     ];
 
+    const handleMapClick = (map: MapItem) => {
+        setSelectedMap(map);
+        setMapModalVisible(true);
+    };
+
+    const handleDeleteMap = (mapId: string, e: React.MouseEvent) => {
+        e.stopPropagation();
+        Modal.confirm({
+            title: '지도 삭제',
+            content: '정말로 이 지도를 삭제하시겠습니까?',
+            okText: '삭제',
+            okType: 'danger',
+            cancelText: '취소',
+            onOk: () => {
+                setMaps(maps.filter(map => map.id !== mapId));
+            }
+        });
+    };
+
     const loadDeviceData = async () => {
         try {
             setLoading(true);
@@ -151,6 +150,13 @@ const DeviceDetail: React.FC = () => {
             setLoading(false);
         }
     };
+
+    useEffect(() => {
+        if (deviceId) {
+            loadDeviceData();
+        }
+        // eslint-disable-next-line react-hooks/exhaustive-deps
+    }, [deviceId]);
 
     const getDeviceIcon = (type: Device['type']) => {
         switch (type) {
@@ -262,6 +268,7 @@ const DeviceDetail: React.FC = () => {
                                 percent={device.batteryLevel}
                                 strokeColor={device.batteryLevel > 50 ? '#52c41a' : device.batteryLevel > 20 ? '#faad14' : '#ff4d4f'}
                                 style={{ marginTop: 16 }}
+                                showInfo={false}
                             />
                         </Card>
                     </Col>
@@ -275,7 +282,7 @@ const DeviceDetail: React.FC = () => {
                                 size: 'small',
                                 showSizeChanger: false
                             }}
-                            renderItem={(item) => (
+                            renderItem={(item: MapItem) => (
                                 <List.Item>
                                     <div 
                                         style={{ 
