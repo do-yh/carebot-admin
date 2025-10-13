@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import { useNavigate } from 'react-router-dom';
 import {
     Card,
     Table,
@@ -24,6 +25,7 @@ const { Option } = Select;
 const { TextArea } = Input;
 
 const Consultations: React.FC = () => {
+    const navigate = useNavigate();
     const [consultations, setConsultations] = useState<Consultation[]>([]);
     const [loading, setLoading] = useState(false);
     const [createModalVisible, setCreateModalVisible] = useState(false);
@@ -50,7 +52,7 @@ const Consultations: React.FC = () => {
             // API 호출 대신 샘플 데이터 사용
             setConsultations(sampleConsultations);
         } catch (error) {
-            message.error('상담 목록을 불러오는 중 오류가 발생했습니다.');
+            message.error('문의 목록을 불러오는 중 오류가 발생했습니다.');
         } finally {
             setLoading(false);
         }
@@ -68,24 +70,24 @@ const Consultations: React.FC = () => {
                 description: values.description
             };
             setConsultations([...consultations, newConsultation]);
-            message.success('상담이 생성되었습니다.');
+            message.success('문의가 생성되었습니다.');
             setCreateModalVisible(false);
             form.resetFields();
         } catch (error) {
-            message.error('상담 생성 중 오류가 발생했습니다.');
+            message.error('문의 생성 중 오류가 발생했습니다.');
         }
     };
 
     const handleDeleteConsultation = (consultationId: string) => {
         Modal.confirm({
-            title: '상담 삭제',
-            content: '정말로 이 상담을 삭제하시겠습니까?',
+            title: '문의 삭제',
+            content: '정말로 이 문의를 삭제하시겠습니까?',
             okText: '삭제',
             okType: 'danger',
             cancelText: '취소',
             onOk: () => {
                 setConsultations(consultations.filter(consultation => consultation.id !== consultationId));
-                message.success('상담이 삭제되었습니다.');
+                message.success('문의가 삭제되었습니다.');
             }
         });
     };
@@ -96,7 +98,7 @@ const Consultations: React.FC = () => {
                 ? { ...consultation, status: newStatus }
                 : consultation
         ));
-        message.success('상담 상태가 변경되었습니다.');
+        message.success('문의 상태가 변경되었습니다.');
     };
 
     const filteredConsultations = consultations.filter(consultation => {
@@ -113,7 +115,7 @@ const Consultations: React.FC = () => {
             key: 'patientName',
         },
         {
-            title: '상담 주제',
+            title: '문의 주제',
             dataIndex: 'topic',
             key: 'topic',
         },
@@ -154,21 +156,7 @@ const Consultations: React.FC = () => {
                     <Button
                         size="small"
                         icon={<EyeOutlined />}
-                        onClick={() => {
-                            Modal.info({
-                                title: `${record.patientName} - ${record.topic}`,
-                                content: (
-                                    <div>
-                                        <p><strong>상태:</strong> {record.status === 'pending' ? '대기 중' : record.status === 'in-progress' ? '진행 중' : '완료'}</p>
-                                        <p><strong>날짜:</strong> {record.date}</p>
-                                        <p><strong>소요 시간:</strong> {record.duration}</p>
-                                        <p><strong>상세 내용:</strong></p>
-                                        <p>{record.description}</p>
-                                    </div>
-                                ),
-                                width: 600,
-                            });
-                        }}
+                        onClick={() => navigate(`/consultations/${record.id}`)}
                     >
                         상세
                     </Button>
@@ -188,16 +176,16 @@ const Consultations: React.FC = () => {
     return (
         <div>
             <div style={{ marginBottom: 24, display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                <Title level={2} style={{ margin: 0 }}>상담 관리</Title>
+                <Title level={2} style={{ margin: 0 }}>문의 관리</Title>
                 <Button type="primary" icon={<PlusOutlined />} onClick={() => setCreateModalVisible(true)}>
-                    상담 추가
+                    문의 추가
                 </Button>
             </div>
 
             <Card>
                 <div style={{ marginBottom: 16, display: 'flex', gap: 16 }}>
                     <Search
-                        placeholder="환자명 또는 상담 주제로 검색"
+                        placeholder="환자명 또는 문의 주제로 검색"
                         allowClear
                         style={{ width: 300 }}
                         onSearch={setSearchText}
@@ -224,13 +212,13 @@ const Consultations: React.FC = () => {
                         pageSize: 10,
                         showSizeChanger: true,
                         showQuickJumper: true,
-                        showTotal: (total) => `총 ${total}건의 상담`
+                        showTotal: (total) => `총 ${total}건의 문의`
                     }}
                 />
             </Card>
 
             <Modal
-                title="새 상담 추가"
+                title="새 문의 추가"
                 open={createModalVisible}
                 onCancel={() => {
                     setCreateModalVisible(false);
@@ -252,9 +240,9 @@ const Consultations: React.FC = () => {
                         <Input />
                     </Form.Item>
                     <Form.Item
-                        label="상담 주제"
+                        label="문의 주제"
                         name="topic"
-                        rules={[{ required: true, message: '상담 주제를 입력하세요!' }]}
+                        rules={[{ required: true, message: '문의 주제를 입력하세요!' }]}
                     >
                         <Input />
                     </Form.Item>
@@ -262,7 +250,7 @@ const Consultations: React.FC = () => {
                         label="상세 내용"
                         name="description"
                     >
-                        <TextArea rows={4} placeholder="상담에 대한 상세 내용을 입력하세요..." />
+                        <TextArea rows={4} placeholder="문의에 대한 상세 내용을 입력하세요..." />
                     </Form.Item>
                     <Form.Item>
                         <Space>

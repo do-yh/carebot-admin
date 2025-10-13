@@ -43,7 +43,7 @@ const Layout: React.FC = () => {
         {
             key: '/consultations',
             icon: <MessageOutlined />,
-            label: '상담 관리',
+            label: '문의 관리',
         },
         {
             key: '/farms',

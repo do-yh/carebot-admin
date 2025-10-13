@@ -8,6 +8,8 @@ import DeviceDetail from './components/DeviceDetail';
 import RobotDetail from './components/RobotDetail';
 import FarmDetail from './components/FarmDetail';
 import Consultations from './pages/Consultations';
+import ConsultationDetail from './components/ConsultationDetail';
+import MaintenanceDetail from './components/MaintenanceDetail';
 import RobotManagement from './pages/RobotManagement';
 import FarmManagement from './pages/FarmManagement';
 import Settings from './pages/Settings';
@@ -25,6 +27,8 @@ const App: React.FC = () => {
                     <Route path="robots/:robotId" element={<RobotDetail />} />
                     <Route path="farms/:farmId" element={<FarmDetail />} />
                     <Route path="consultations" element={<Consultations />} />
+                    <Route path="consultations/:consultationId" element={<ConsultationDetail />} />
+                    <Route path="maintenance/:maintenanceId" element={<MaintenanceDetail />} />
                     <Route path="robots" element={<RobotManagement />} />
                     <Route path="farms" element={<FarmManagement />} />
                     <Route path="settings" element={<Settings />} />

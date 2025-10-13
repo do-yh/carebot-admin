@@ -584,6 +584,10 @@ const RobotDetail: React.FC = () => {
                             rowKey="id"
                             pagination={{ pageSize: 5 }}
                             size="small"
+                            onRow={(record) => ({
+                                onClick: () => navigate(`/maintenance/${record.id}`),
+                                style: { cursor: 'pointer' }
+                            })}
                             columns={[
                                 {
                                     title: '날짜',
